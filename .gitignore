@@ -1,0 +1,25 @@
+# Android Studio / Gradle
+*.iml
+.gradle/
+local.properties
+.idea/
+build/
+app/build/
+.externalNativeBuild/
+.cxx/
+captures/
+
+# Configuración real de Firebase (no se entrega por seguridad)
+app/google-services.json
+
+# Claves y credenciales
+*.jks
+*.keystore
+serviceAccountKey.json
+*-firebase-adminsdk-*.json
+*.apk
+*.aab
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

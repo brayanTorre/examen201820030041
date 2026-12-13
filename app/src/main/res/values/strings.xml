@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Directorio de Empleados</string>
+
+    <!-- Inicio de sesión -->
+    <string name="login_titulo">Directorio de Empleados</string>
+    <string name="login_subtitulo">Administra tu equipo y consulta sus ubicaciones en el mapa.</string>
+    <string name="login_card_titulo">Iniciar sesión</string>
+    <string name="login_card_subtitulo">Accede con tu cuenta de Firebase Authentication.</string>
+    <string name="hint_correo">Correo electrónico</string>
+    <string name="hint_contrasena">Contraseña</string>
+    <string name="btn_ingresar">Ingresar</string>
+    <string name="login_footer">Proyecto académico · Firebase + Google Maps</string>
+    <string name="login_tecnologias">Firebase Authentication · Realtime Database · Google Maps</string>
+    <string name="error_correo_vacio">Ingresa tu correo electrónico</string>
+    <string name="error_correo_invalido">El correo no tiene un formato válido</string>
+    <string name="error_contrasena_vacia">Ingresa tu contraseña</string>
+    <string name="error_contrasena_corta">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="error_login">No se pudo iniciar sesión: %1$s</string>
+    <string name="error_credenciales">Acceso denegado. Correo o contraseña incorrectos.</string>
+    <string name="error_usuario_no_existe">Acceso denegado. No existe una cuenta con ese correo.</string>
+    <string name="error_intentos">Acceso denegado. Demasiados intentos; espera un momento.</string>
+    <string name="error_sin_conexion">No hay conexión a internet. Revisa tu red e inténtalo de nuevo.</string>
+    <string name="error_desconocido">Error desconocido. Inténtalo de nuevo.</string>
+    <string name="sesion_cerrada">Sesión cerrada correctamente.</string>
+    <string name="ingresando">Ingresando…</string>
+
+    <!-- Listado principal -->
+    <string name="main_titulo">Directorio</string>
+    <string name="main_subtitulo">Empleados</string>
+    <string name="menu_mapa">Ver mapa</string>
+    <string name="menu_datos_prueba">Cargar datos de prueba</string>
+    <string name="menu_cerrar_sesion">Cerrar sesión</string>
+    <string name="cd_agregar">Agregar empleado</string>
+    <string name="vacio_titulo">Aún no hay empleados</string>
+    <string name="vacio_subtitulo">Agrega el primero con el botón + o carga los datos de prueba desde el menú.</string>
+    <string name="error_carga">No se pudo cargar el directorio: %1$s</string>
+    <string name="error_permiso">Permiso denegado por las reglas de Realtime Database.</string>
+    <string name="ubicacion_formato">%1$.5f, %2$.5f</string>
+    <string name="sin_coordenadas">Sin coordenadas registradas</string>
+
+    <!-- Eliminar -->
+    <string name="eliminar_titulo">Eliminar empleado</string>
+    <string name="eliminar_mensaje">¿Seguro que deseas eliminar a %1$s? Esta acción no se puede deshacer.</string>
+    <string name="eliminar_mensaje_generico">¿Seguro que deseas eliminar este empleado? Esta acción no se puede deshacer.</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="empleado_eliminado">Empleado eliminado correctamente.</string>
+    <string name="error_eliminar">No se pudo eliminar: %1$s</string>
+    <string name="cd_editar">Editar empleado</string>
+    <string name="cd_eliminar">Eliminar empleado</string>
+
+    <!-- Datos de prueba -->
+    <string name="datos_prueba_titulo">Cargar datos de prueba</string>
+    <string name="datos_prueba_mensaje">Se agregarán 3 empleados de ejemplo con coordenadas en la Ciudad de México. Si ya existen, se actualizarán.</string>
+    <string name="cargar">Cargar</string>
+    <string name="datos_prueba_ok">Datos de prueba cargados. Abre el mapa para ver los marcadores.</string>
+    <string name="error_datos_prueba">No se pudieron cargar los datos: %1$s</string>
+
+    <!-- Cerrar sesión -->
+    <string name="cerrar_sesion_titulo">Cerrar sesión</string>
+    <string name="cerrar_sesion_mensaje">¿Deseas salir de tu cuenta?</string>
+    <string name="salir">Salir</string>
+
+    <!-- Formulario -->
+    <string name="form_titulo_nuevo">Nuevo empleado</string>
+    <string name="form_titulo_editar">Editar empleado</string>
+    <string name="form_card_titulo">Datos del empleado</string>
+    <string name="form_card_subtitulo">El identificador único se genera automáticamente al guardar.</string>
+    <string name="hint_nombre">Nombre completo</string>
+    <string name="hint_cargo">Cargo</string>
+    <string name="hint_latitud">Latitud</string>
+    <string name="hint_longitud">Longitud</string>
+    <string name="helper_latitud">Entre -90 y 90. Ejemplo: 19.4326</string>
+    <string name="helper_longitud">Entre -180 y 180. Ejemplo: -99.1332</string>
+    <string name="form_nota">Las coordenadas se usarán para ubicar al empleado en Google Maps.</string>
+    <string name="btn_guardar">Guardar empleado</string>
+    <string name="btn_eliminar">Eliminar empleado</string>
+    <string name="guardando">Guardando…</string>
+    <string name="empleado_guardado">Empleado guardado correctamente.</string>
+    <string name="error_guardar">No se pudo guardar: %1$s</string>
+    <string name="error_empleado_no_existe">El empleado ya no existe o no tienes acceso.</string>
+    <string name="error_nombre">Ingresa un nombre de 2 a 60 caracteres.</string>
+    <string name="error_cargo">Ingresa un cargo de 2 a 80 caracteres.</string>
+    <string name="error_latitud_vacia">Ingresa la latitud.</string>
+    <string name="error_latitud_rango">La latitud debe estar entre -90 y 90.</string>
+    <string name="error_longitud_vacia">Ingresa la longitud.</string>
+    <string name="error_longitud_rango">La longitud debe estar entre -180 y 180.</string>
+    <string name="error_coordenada">Usa un número válido. Ejemplo: 19.4326</string>
+    <string name="form_invalido">Revisa los datos: hay campos inválidos.</string>
+
+    <!-- Mapa -->
+    <string name="mapa_titulo">Mapa de empleados</string>
+    <string name="mapa_vacio_titulo">No hay empleados para mostrar</string>
+    <string name="mapa_sin_empleados">No hay empleados con coordenadas para mostrar.</string>
+    <string name="mapa_empleado">Empleado: %1$s</string>
+    <string name="mapa_error">No se pudo cargar el mapa. Revisa tu clave de Google Maps.</string>
+    <string name="mapa_error_datos">No se pudieron cargar los empleados: %1$s</string>
+
+    <!-- Accesibilidad -->
+    <string name="cd_logo">Logo del directorio de empleados</string>
+</resources>

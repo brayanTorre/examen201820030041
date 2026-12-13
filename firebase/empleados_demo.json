@@ -1,0 +1,25 @@
+{
+  "empleados": {
+    "demo_ana": {
+      "id": "demo_ana",
+      "nombre": "Ana Lucía Gómez",
+      "cargo": "Gerente de Operaciones",
+      "latitud": 19.432608,
+      "longitud": -99.133209
+    },
+    "demo_carlos": {
+      "id": "demo_carlos",
+      "nombre": "Carlos Ramírez",
+      "cargo": "Desarrollador Android",
+      "latitud": 19.411416,
+      "longitud": -99.170450
+    },
+    "demo_maria": {
+      "id": "demo_maria",
+      "nombre": "María Fernanda Torres",
+      "cargo": "Analista de Datos",
+      "latitud": 19.450870,
+      "longitud": -99.183620
+    }
+  }
+}

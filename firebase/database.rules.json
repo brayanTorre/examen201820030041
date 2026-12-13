@@ -1,0 +1,32 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "empleados": {
+      ".read": "auth != null",
+      ".indexOn": "nombre",
+      "$empleadoId": {
+        ".write": "auth != null",
+        ".validate": "newData.val() == null || (newData.hasChildren(['id', 'nombre', 'cargo', 'latitud', 'longitud']) && newData.child('id').isString() && newData.child('id').val() === $empleadoId && newData.child('nombre').isString() && newData.child('nombre').val().length >= 2 && newData.child('nombre').val().length <= 60 && newData.child('cargo').isString() && newData.child('cargo').val().length >= 2 && newData.child('cargo').val().length <= 80 && newData.child('latitud').isNumber() && newData.child('latitud').val() >= -90 && newData.child('latitud').val() <= 90 && newData.child('longitud').isNumber() && newData.child('longitud').val() >= -180 && newData.child('longitud').val() <= 180)",
+        "id": {
+          ".validate": "newData.isString()"
+        },
+        "nombre": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 60"
+        },
+        "cargo": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 80"
+        },
+        "latitud": {
+          ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
+        },
+        "longitud": {
+          ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+        },
+        "$otro": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

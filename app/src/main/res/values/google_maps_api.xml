@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Reemplaza este valor por tu clave de Google Maps.
+      Pasos completos en README.md (sección "Configurar Google Maps").
+      No publiques tu clave real en un repositorio público.
+    -->
+    <string name="google_maps_api_key">TU_CLAVE_DE_GOOGLE_MAPS_AQUI</string>
+</resources>
