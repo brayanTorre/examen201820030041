@@ -47,7 +47,8 @@ ubicaciones guardadas en **Google Maps**.
 ## Requisitos
 
 - **Android Studio** (versión reciente; el proyecto usa AGP 8.5.2 / Gradle 8.7).
-- **JDK 17** (el que incluye Android Studio).
+- **JDK 17 o 21**. Si Android Studio usa Java 25, cambia el *Gradle JDK* a 17 o 21
+  (ver solución de problemas).
 - **Android SDK 34** instalado.
 - Un **proyecto de Firebase** con Authentication y Realtime Database.
 - Una **clave de Google Maps** con *Maps SDK for Android* habilitado.
@@ -143,7 +144,8 @@ ExamenNumeroCuenta3rp/
 ### 4. Crear Realtime Database
 
 1. **Build → Realtime Database → Crear base de datos**.
-2. Elige una ubicación y comienza en **modo de prueba** (solo para desarrollo).
+2. Elige una ubicación y comienza en **modo bloqueado**. Las reglas de la app se
+   publican en el paso siguiente (no dejes la base en modo de prueba).
 3. Abre la pestaña **Reglas**, pega el contenido de
    [`firebase/database.rules.json`](firebase/database.rules.json) y pulsa **Publicar**.
 4. La URL de la base de datos queda dentro de `google-services.json`. Si necesitas
@@ -356,6 +358,19 @@ Antes de empaquetar, verifica que:
 2. `google_maps_api.xml` tenga el placeholder (no tu clave real).
 3. No exista `app/google-services.json` real en el ZIP.
 4. El README tenga tu nombre y número de cuenta.
+5. Renombra el archivo generado a `ExamenNumeroCuenta3rp.git` si tu profesor
+   exige esa extensión exacta; el contenido es un ZIP normal.
+
+---
+
+## Publicar en GitHub
+
+El proyecto ya tiene un commit local en la rama `main`. Cuando tengas acceso a tu cuenta,
+sigue la guía paso a paso de [`PUBLICAR_EN_GITHUB.md`](PUBLICAR_EN_GITHUB.md). El
+repositorio previsto es público y se llama `examen201820030041`.
+
+Si no puedes entrar a GitHub, el ZIP de entrega para Canvas es suficiente; no necesitas
+publicar el repositorio para completar el examen.
 
 ---
 
@@ -371,6 +386,7 @@ Antes de empaquetar, verifica que:
 | `No se pudo iniciar sesión: network error` | Revisa la conexión a internet del emulador/dispositivo. |
 | El emulador no tiene Play Services | Usa una imagen de emulador **con Google Play** o un dispositivo físico. |
 | Los datos no se conservan | Verifica que la Realtime Database esté creada y que la URL esté en `google-services.json`. |
+| Gradle falla con Java 25 o error de versión | En Android Studio: **File → Settings → Build, Execution, Deployment → Build Tools → Gradle → Gradle JDK**, selecciona **JDK 17** o **JDK 21**. |
 
 ---
 

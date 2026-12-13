@@ -1,5 +1,5 @@
 param(
-    [string]$Destino = (Join-Path (Split-Path -Parent $PSScriptRoot) 'ExamenNumeroCuenta3rp.zip')
+    [string]$Destino = (Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'ExamenNumeroCuenta3rp.zip')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -10,9 +10,10 @@ if (-not (Test-Path (Join-Path $raiz 'settings.gradle'))) {
 }
 
 $temporal = Join-Path $env:TEMP ('empaquetar-' + [guid]::NewGuid().ToString('N'))
-New-Item -ItemType Directory -Path $temporal | Out-Null
+$proyecto = Join-Path $temporal 'ExamenNumeroCuenta3rp'
+New-Item -ItemType Directory -Path $proyecto -Force | Out-Null
 
-$argumentos = @($raiz, $temporal, '/E', '/NFL', '/NDL', '/NJH', '/NJS', '/NP')
+$argumentos = @($raiz, $proyecto, '/E', '/NFL', '/NDL', '/NJH', '/NJS', '/NP')
 
 # Carpetas que no deben viajar en la entrega.
 $carpetasExcluidas = @(
@@ -38,7 +39,8 @@ $archivosExcluidos = @(
     'serviceAccountKey.json',
     '*-firebase-adminsdk-*.json',
     '*.apk',
-    '*.aab'
+    '*.aab',
+    '*.zip'
 )
 foreach ($archivo in $archivosExcluidos) {
     $argumentos += '/XF'
@@ -60,7 +62,7 @@ if ($carpetaDestino -and -not (Test-Path $carpetaDestino)) {
     New-Item -ItemType Directory -Force -Path $carpetaDestino | Out-Null
 }
 
-Compress-Archive -Path (Join-Path $temporal '*') -DestinationPath $Destino -CompressionLevel Optimal
+Compress-Archive -Path $proyecto -DestinationPath $Destino -CompressionLevel Optimal
 Remove-Item -Recurse -Force $temporal
 
 Write-Output "ZIP generado: $Destino"
