@@ -1,9 +1,10 @@
 # Publicar el proyecto en GitHub
 
-El proyecto ya está listo y tiene un commit local en la rama `main`. Para subirlo a GitHub
-cuando tengas acceso a tu cuenta, elige una de estas opciones.
+> **Estado: publicado.** El proyecto ya está en
+> <https://github.com/brayanTorre/examen201820030041> (público, rama `main`).
+> Las instrucciones siguientes sirven para republicarlo en otra cuenta o actualizarlo.
 
-Repositorio previsto:
+Repositorio:
 
 ```text
 Nombre: examen201820030041
