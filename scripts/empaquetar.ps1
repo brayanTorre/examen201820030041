@@ -4,6 +4,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
+$Destino = [System.IO.Path]::GetFullPath($Destino)
 $raiz = Split-Path -Parent $PSScriptRoot
 if (-not (Test-Path (Join-Path $raiz 'settings.gradle'))) {
     throw "No se encontró settings.gradle en $raiz"
@@ -62,7 +63,24 @@ if ($carpetaDestino -and -not (Test-Path $carpetaDestino)) {
     New-Item -ItemType Directory -Force -Path $carpetaDestino | Out-Null
 }
 
-Compress-Archive -Path $proyecto -DestinationPath $Destino -CompressionLevel Optimal
+# tar.exe (bsdtar) genera un ZIP estándar con separadores "/". Compress-Archive
+# de Windows PowerShell usa "\" en las rutas, lo que puede fallar al extraer en
+# macOS/Linux, así que se usa tar cuando está disponible.
+$tar = Get-Command tar.exe -ErrorAction SilentlyContinue
+if ($tar) {
+    Push-Location $temporal
+    try {
+        & $tar.Source -a -c -f $Destino 'ExamenNumeroCuenta3rp'
+        if ($LASTEXITCODE -ne 0) {
+            throw "tar.exe falló con el código $LASTEXITCODE"
+        }
+    } finally {
+        Pop-Location
+    }
+} else {
+    Compress-Archive -Path $proyecto -DestinationPath $Destino -CompressionLevel Optimal
+}
+
 Remove-Item -Recurse -Force $temporal
 
 Write-Output "ZIP generado: $Destino"
